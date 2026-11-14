@@ -6,6 +6,7 @@ import Signup from './pages/Auth/Signup.jsx'
 import RestaurantApply from './pages/Restaurant/RestaurantApply.jsx';
 import AdminDashboard from './pages/Admin/AdminDashboard.jsx';
 import RestaurantApplications from './pages/Admin/RestaurantApplications.jsx';
+import RestaurantList from './pages/Restaurant/RestaurantList.jsx';
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 
@@ -19,6 +20,7 @@ function App() {
       <Route path="/RestaurantApply" element={<RestaurantApply />} />
       <Route path="/AdminDashboard" element={<AdminDashboard />} />
       <Route path="/Admin/RestaurantApplications" element={<RestaurantApplications />} />
+      <Route path="/RestaurantList" element={<RestaurantList />} />
     </Routes>
     </BrowserRouter>
     

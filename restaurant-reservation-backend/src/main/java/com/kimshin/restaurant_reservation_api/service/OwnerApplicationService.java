@@ -5,9 +5,11 @@ import com.kimshin.restaurant_reservation_api.DTO.OwnerApplicationRequest;
 import com.kimshin.restaurant_reservation_api.DTO.OwnerApplicationResponse;
 import com.kimshin.restaurant_reservation_api.domain.Member;
 import com.kimshin.restaurant_reservation_api.domain.OwnerApplication;
+import com.kimshin.restaurant_reservation_api.domain.Restaurant;
 import com.kimshin.restaurant_reservation_api.domain.Role;
 import com.kimshin.restaurant_reservation_api.repository.MemberRepository;
 import com.kimshin.restaurant_reservation_api.repository.OwnerApplicationRepository;
+import com.kimshin.restaurant_reservation_api.repository.RestaurantRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +23,7 @@ public class OwnerApplicationService {
 
     private final OwnerApplicationRepository ownerApplicationRepository;
     private final MemberRepository memberRepository;
+    private final RestaurantRepository restaurantRepository;
 
     // 식당 등록 신청 저장
     public void createOwnerApplication(
@@ -53,6 +56,7 @@ public class OwnerApplicationService {
     public void updateOwnerApplicationStatus(
             Long applicationId,
             OwnerApplication.ApplicationStatus status
+
     ) {
         // 신청 내역 조회
         OwnerApplication application = ownerApplicationRepository.findById(applicationId)
@@ -67,6 +71,12 @@ public class OwnerApplicationService {
         if (status == OwnerApplication.ApplicationStatus.APPROVED) {
             application.changeStatus(status);
             application.getMember().changeRole(Role.OWNER);
+            Restaurant restaurant = new Restaurant(
+                    application.getRestaurantName(),
+                    application.getRestaurantPhone(),
+                    application.getRestaurantAddress());
+            restaurantRepository.save(restaurant);
+
 
             // 거절 처리
         } else if (status == OwnerApplication.ApplicationStatus.REJECTED) {

@@ -24,7 +24,7 @@ export default function Header() {
         <img className="logo" src={Logo} alt= 'Logo' onClick={() => navigate("/")} />
        
             <button onClick={() => navigate("/")}>홈</button>
-            <button onClick={() => navigate("/")}>레스토랑</button> 
+            <button onClick={() =>  navigate("/RestaurantList")}>레스토랑</button> 
             <button onClick={() => navigate("/")}>예약하기</button>
             <button onClick={() => navigate("/")}>마이페이지</button> 
             <button onClick={() => navigate("/")}>고객센터</button> 
@@ -41,8 +41,8 @@ export default function Header() {
             </>
             ) : (
         <>
-            <button onClick={() => navigate("/login")}>로그인</button>
-            <button onClick={() => navigate("/signup")}>회원가입</button>
+            <button onClick={() => navigate("/Login")}>로그인</button>
+            <button onClick={() => navigate("/Signup")}>회원가입</button>
         </>
         )}
         </div>

@@ -1,0 +1,155 @@
+
+.restaurant-container {
+    max-width: 1100px;
+    margin: 45px auto 70px;
+    padding: 0 24px;
+    min-height: 70vh;
+    color: #292929;
+}
+
+
+.restaurant-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 65px;
+}
+
+.restaurant-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.restaurant-brand span {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+.restaurant-intro {
+    margin-bottom: 65px;
+}
+
+.intro-label {
+    display: inline-block;
+    color: #a17a56;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.restaurant-intro h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.restaurant-intro p {
+    color: #888;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.restaurant-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.restaurant-section-title h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.restaurant-section-title span {
+    color: #a17a56;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.restaurant-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.restaurant-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #eeeae4;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(40, 35, 25, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(40, 35, 25, 0.08);
+}
+
+.restaurant-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 52px;
+    background: #f5f1ea;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.restaurant-card-content {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.restaurant-card-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.restaurant-card-content p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #777;
+    font-size: 14px;
+    margin: 12px 0;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.restaurant-card-content p span {
+    color: #aaa;
+    font-size: 12px;
+    
+
+}
+
+.empty-message {
+    color: #888;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 0;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #eeeae4;
+}
+
+
+    .restaurant-brand {
+    cursor: pointer;
+}
+
+
+
