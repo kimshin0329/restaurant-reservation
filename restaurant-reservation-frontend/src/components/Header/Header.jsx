@@ -25,7 +25,7 @@ export default function Header() {
        
             <button onClick={() => navigate("/")}>홈</button>
             <button onClick={() =>  navigate("/RestaurantList")}>레스토랑</button> 
-            <button onClick={() => navigate("/")}>예약하기</button>
+            <button onClick={() => navigate("/Reservation")}>예약하기</button>
             <button onClick={() => navigate("/")}>마이페이지</button> 
             <button onClick={() => navigate("/")}>고객센터</button> 
         

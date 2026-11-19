@@ -151,5 +151,21 @@
     cursor: pointer;
 }
 
+.restaurant-reserve-button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #624735;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.restaurant-reserve-button:hover {
+    background: #493528;
+}
+
+
 
 

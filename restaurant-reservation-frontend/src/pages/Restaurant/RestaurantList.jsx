@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Logo from "../../assets/images/Brand/Logo.png";
 import "./RestaurantList.css";
-import { useNavigate } from "react-router-dom";
 
 export default function RestaurantList() {
     const [restaurants, setRestaurants] = useState([]);
@@ -29,17 +29,14 @@ export default function RestaurantList() {
 
     return (
         <div className="restaurant-container">
-
-            
             <div
-            className="restaurant-brand"
-            onClick={() => navigate("/")}
-        >
-            <img src={Logo} alt="자리잡다 로고" />
-            <span>자리잡다</span>
-        </div>
+                className="restaurant-brand"
+                onClick={() => navigate("/")}
+            >
+                <img src={Logo} alt="자리잡다 로고" />
+                <span>자리잡다</span>
+            </div>
 
-            
             <div className="restaurant-intro">
                 <span className="intro-label">FIND YOUR TABLE</span>
 
@@ -54,7 +51,6 @@ export default function RestaurantList() {
                 </p>
             </div>
 
-            
             <div className="restaurant-section-title">
                 <h2>등록된 레스토랑</h2>
                 <span>RESTAURANTS</span>
@@ -80,6 +76,17 @@ export default function RestaurantList() {
                                     <span>전화번호</span>
                                     {restaurant.restaurantPhone}
                                 </p>
+
+                                <button
+                                    className="restaurant-reserve-button"
+                                    onClick={() =>
+                                        navigate("/Reservation", {
+                                            state: { restaurant }
+                                        })
+                                    }
+                                >
+                                    예약하기
+                                </button>
                             </div>
                         </div>
                     ))
@@ -89,7 +96,6 @@ export default function RestaurantList() {
                     </p>
                 )}
             </div>
-
         </div>
     );
 }
