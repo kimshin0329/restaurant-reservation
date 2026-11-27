@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Logo from "../../assets/images/Brand/Logo.png";
 import "./Reservation.css";
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
+
 
 export default function Reservation() {
     const location = useLocation();
@@ -10,10 +13,34 @@ export default function Reservation() {
     const restaurant = location.state?.restaurant;
 
     const [member, setMember] = useState(null);
-    const [date, setDate] = useState("");
+    const [date, setDate] = useState(null);
     const [time, setTime] = useState("");
     const [headcount, setHeadcount] = useState(2);
     const [seatType, setSeatType] = useState("HALL");
+    const tileDisabled = ({ date }) => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const OneMonthsLater = new Date();
+        OneMonthsLater.setMonth(today.getMonth() + 1);
+        return date < today || date > OneMonthsLater;
+    }
+    const getMinTime = () => {
+        const today = new Date();
+        const selectedDate = new Date(date);
+
+        if (
+            today.getFullYear() === selectedDate.getFullYear() &&
+            today.getMonth() === selectedDate.getMonth() &&
+            today.getDate() === selectedDate.getDate()
+        ) {
+            const hours = String(today.getHours()).padStart(2, "0");
+            const minutes = String(today.getMinutes()).padStart(2, "0");
+
+            return `${hours}:${minutes}`;
+        }
+
+    return "00:00";
+};
 
     useEffect(() => {
         const token = sessionStorage.getItem("accessToken");
@@ -107,17 +134,26 @@ export default function Reservation() {
                         </div>
 
                         <label>예약 날짜</label>
-                        <input
-                            type="date"
+                        <Calendar
+                            onChange={setDate}
                             value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                            required
+                            minDate={new Date()}
+                            tileDisabled={tileDisabled}
+                            locale="ko-KR"
+                            formatDay={(locale, date) => date.getDate()}
+                            formatShortWeekday={(locale, date) =>
+                                ['일', '월', '화', '수', '목', '금', '토'][date.getDay()]
+                            }
+                            formatMonthYear={(locale, date) =>
+                                `${date.getFullYear()}년 ${date.getMonth() + 1}월`
+                            }
                         />
 
                         <label>예약 시간</label>
                         <input
                             type="time"
                             value={time}
+                            min={getMinTime()}
                             onChange={(e) => setTime(e.target.value)}
                             required
                         />
