@@ -33,6 +33,18 @@ public class OwnerApplicationService {
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다."));
 
+        boolean hasPendingApplication = ownerApplicationRepository.existsByMember_IdAndStatus(
+                memberId,
+                OwnerApplication.ApplicationStatus.PENDING
+
+
+        );
+
+        if (hasPendingApplication) {
+            throw new IllegalStateException("이미 신청 대기 중인 식당이 있습니다.");
+        }
+
+
         OwnerApplication application = new OwnerApplication(
                 request.getRestaurantName(),
                 request.getRestaurantPhone(),
@@ -66,6 +78,10 @@ public class OwnerApplicationService {
         if (application.getStatus() != OwnerApplication.ApplicationStatus.PENDING) {
             throw new IllegalStateException("이미 처리된 신청입니다.");
         }
+
+
+
+
 
         // 승인 처리
         if (status == OwnerApplication.ApplicationStatus.APPROVED) {

@@ -5,4 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OwnerApplicationRepository extends JpaRepository<OwnerApplication, Long> {
 
+    boolean existsByMember_IdAndStatus(Long memberId, OwnerApplication.ApplicationStatus status);
+
 }
